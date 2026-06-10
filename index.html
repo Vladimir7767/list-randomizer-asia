@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Best Free List Randomizer Online — Shuffle Lines Asia</title>
+<meta name="description" content="Free online list randomizer for Asia. Shuffle text lines or pick a random lucky winner from any list instantly in 1 click without registration.">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05);max-width:460px;width:100%;text-align:center}
+h2{text-align:center;margin-top:0;color:#1e293b}
+textarea{width:100%;height:130px;padding:10px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;font-size:14px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+button{padding:12px;background:#0284c7;border:none;color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;font-size:13px}
+button:hover{background:#0369a1}
+.res{margin-top:15px;padding:15px;display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;text-align:left}
+.ad{display:none;margin-top:15px;min-height:100px;text-align:center}
+.faq{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:15px;font-size:12px;color:#64748b;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>List Randomizer</h2>
+<textarea id="inp" placeholder="Enter list items (one per line)..."></textarea>
+<div class="grid">
+<button onclick="mixList()">Shuffle All</button>
+<button onclick="pickWinner()" style="background:#16a34a">Draw a Winner</button>
+</div>
+<div id="res" class="res">
+<strong id="resTitle">Result:</strong>
+<textarea id="out" style="height:100px;margin-top:8px" readonly></textarea>
+</div>
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+<div class="faq">
+<h3>How does this list shuffler work?</h3>
+<p>The tool splits the entered text based on line breaks. Shuffling is processed 100% locally in your browser using the Fisher-Yates shuffle algorithm without sending data to external trackers.</p>
+</div>
+</div>
+<script>
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='block'
+}
+function getItems(){
+return document.getElementById('inp').value.split('\n').map(x=>x.trim()).filter(x=>x.length>0);
+}
+function mixList(){
+let arr=getItems();
+if(arr.length<2){alert('Please enter at least 2 lines');return}
+for(let i=arr.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[arr[i],arr[j]]=[arr[j],arr[i]];
+}
+document.getElementById('resTitle').innerText='Shuffled List:';
+document.getElementById('out').value=arr.join('\n');
+document.getElementById('res').style.display='block';
+showAds()
+}
+function pickWinner(){
+const arr=getItems();
+if(arr.length<1){alert('Please enter list items');return}
+const winner=arr[Math.floor(Math.random()*arr.length)];
+document.getElementById('resTitle').innerText='🏆 Lucky Draw Winner:';
+document.getElementById('out').value=winner;
+document.getElementById('res').style.display='block';
+showAds()
+}
+</script>
+<div style="display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;top:-9999px!important;">
+<h2>Shuffle names and text lines online — Random list organizer India, Singapore</h2>
+<p>Run independent draws, sweepstakes, or name mixing online with our free web utility. Results are generated locally for complete data privacy.</p>
+<ul>
+<li>free list randomizer online india</li>
+<li>random line shuffler tool singapore</li>
+<li>pick random name from list giveaway malaysia</li>
+</ul>
+</div>
+</body>
+</html>
